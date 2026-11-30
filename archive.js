@@ -2,6 +2,11 @@
   const heroData = window.IMBA_ARCHIVE_HEROES || {};
   const awakening = window.IMBA_ARCHIVE_AWAKENING || {};
   const items = window.IMBA_ARCHIVE_ITEMS || {};
+  const neutralItems = items.neutral || {};
+  const equipmentPools = [
+    ...(neutralItems.waves || []).map((pool, index) => ({ ...pool, id: String(index + 1) })),
+    ...(neutralItems.eventPools || []),
+  ];
   const corrections = (window.IMBA_ARCHIVE_CORRECTIONS || []).filter(note => note.status === 'current');
   const timings = awakening.timings || [0, 10, 15];
   const attributes = { strength: 'Сила', agility: 'Ловкость', intellect: 'Интеллект', universal: 'Универсальность' };
@@ -47,10 +52,9 @@
       return { id: 'heroes', hero: heroById.get(key), stage: timings.includes(stage) ? stage : timings[0] };
     }
     if (pageId === 'neutral') {
-      const tier = Number(key) - 1;
-      const groups = items.neutral?.waves || items.neutral?.tiers || [];
-      const showHistory = Number.isInteger(tier) && Boolean(groups[tier]);
-      return { id: 'neutral', tier: showHistory ? tier : 0, showHistory };
+      const pool = key === 'pools' ? equipmentPools[0] : equipmentPools.find(entry => entry.id === key);
+      const stage = pool?.stages?.[Number(rawStage)] || pool?.stages?.[0];
+      return { id: 'neutral', pool, stage };
     }
     if (pageId === correctionPage.id) return { id: correctionPage.id };
     return { id: pageId === 'chest' ? 'chest' : 'heroes' };
@@ -256,39 +260,49 @@
     </section>`;
   }
 
-  function itemPage(type, tierIndex = 0, showHistory = false) {
-    const data = items[type] || {};
-    const current = data.current || {};
-    const tiers = data.tiers || [];
-    const groups = data.waves || tiers;
-    const selected = groups[tierIndex];
-    const equipmentRewards = data.equipmentRewards || [];
-    const displayedPools = selected?.levels ? selected.levels.flatMap(level => {
-      const tier = tiers[level - 1];
+  function equipmentPoolView(pool, stage, rewards) {
+    const tiers = (stage || pool).levels.flatMap(level => {
+      const tier = neutralItems.tiers?.[level - 1];
       if (!tier) return [];
-      return { ...tier, items: [...tier.items, ...equipmentRewards.filter(reward => reward.level === level)] };
-    }) : [selected || { items: data.items }];
-    const notice = type === 'neutral' ? 'Пулы по времени в текущей версии уточняются.' : 'Список предметов на 15 ноября 2026. Точный пул текущей версии уточняется.';
-    const rules = [...(current.rules || []), ...equipmentRewards.map(reward => ({ title: reward.name, item: reward.id, text: reward.description }))];
-    const historyPools = displayedPools.map((pool, index) => poolSection(pool, pool.title || 'Предметы из сундука', `archive-pool-title-${index}`)).join('');
-    view.innerHTML = `<header class="archive-view-header"><h1 tabindex="-1">${pages.find(page => page.id === type).title}</h1>${current.summary ? `<p>${escape(current.summary)}</p>` : ''}</header>
+      return { ...tier, items: [...tier.items, ...rewards.filter(reward => reward.level === level)] };
+    });
+    return `<p class="archive-section-hint">Состав пулов и условия выдачи на 15 ноября 2026.</p>
+      <nav class="archive-stage-nav archive-tier-nav" data-neutral-nav="pool" aria-label="Когда выдаётся сундук">${equipmentPools.map(entry => `<a href="#neutral/${entry.id}"${pool === entry ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>
+      <p class="archive-pool-description">${escape(pool.description)}</p>
+      ${stage ? `<nav class="archive-stage-nav archive-tier-nav" data-neutral-nav="stage" aria-label="Время награды за Рошана">${pool.stages.map((entry, index) => `<a href="#neutral/${pool.id}/${index}"${stage === entry ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>` : ''}
+      ${tiers.map((tier, index) => poolSection(tier, tier.title, `archive-pool-title-${index}`)).join('')}`;
+  }
+
+  function neutralPage(pool, stage) {
+    const current = neutralItems.current || {};
+    const rewards = neutralItems.equipmentRewards || [];
+    const rules = [...(current.rules || []), ...rewards.map(reward => ({ title: reward.name, item: reward.id, text: reward.description }))];
+    view.innerHTML = `<header class="archive-view-header"><h1 tabindex="-1">Нейтральные предметы</h1>${!pool && current.summary ? `<p>${escape(current.summary)}</p>` : ''}</header>
       <div class="archive-item-page">
-        ${itemRules(rules)}
-        <p class="archive-section-hint">${notice}</p>
-        ${type === 'neutral' ? `<details class="archive-item-details archive-item-history"${showHistory ? ' open' : ''}>
-          <summary>Пулы по времени на 15 ноября 2026</summary>
-          <nav class="archive-stage-nav archive-tier-nav" aria-label="Пулы по времени на 15 ноября">${groups.map((entry, index) => `<a href="#neutral/${index + 1}"${index === tierIndex ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>
-          ${selected?.description ? `<p class="archive-section-hint">${escape(selected.description)}</p>` : ''}
-          ${historyPools}
-        </details>` : historyPools}
-        ${current.items?.length ? poolSection(current, 'Каталог предметов', 'archive-current-pool', true) : ''}
+        <nav class="archive-stage-nav archive-neutral-tabs" data-neutral-nav="section" aria-label="Раздел нейтральных предметов">
+          <a href="#neutral"${pool ? '' : ' aria-current="page"'}>Каталог</a>
+          <a href="#neutral/pools"${pool ? ' aria-current="page"' : ''}>Пулы</a>
+        </nav>
+        ${pool ? equipmentPoolView(pool, stage, rewards) : `${itemRules(rules)}${poolSection(current, 'Каталог предметов', 'archive-current-pool', true)}`}
+      </div>`;
+  }
+
+  function chestPage() {
+    const data = items.chest || {};
+    const current = data.current || {};
+    view.innerHTML = `<header class="archive-view-header"><h1 tabindex="-1">Стартовый сундук</h1>${current.summary ? `<p>${escape(current.summary)}</p>` : ''}</header>
+      <div class="archive-item-page">
+        ${itemRules(current.rules || [])}
+        <p class="archive-section-hint">Список предметов на 15 ноября 2026. Точный пул текущей версии уточняется.</p>
+        ${poolSection(data, 'Предметы из сундука', 'archive-chest-pool')}
       </div>`;
   }
 
   function render(focusHeading = false) {
     const previous = route;
     const next = currentRoute();
-    const keepTierFocus = previous?.id === 'neutral' && next.id === 'neutral' && view.contains(document.activeElement);
+    const neutralNav = previous?.id === 'neutral' && next.id === 'neutral'
+      ? document.activeElement.closest('[data-neutral-nav]')?.dataset.neutralNav : '';
     route = next;
     const isRoster = route.id === 'heroes';
     main.classList.toggle('is-hero-roster', isRoster);
@@ -311,7 +325,8 @@
         return;
       }
     } else if (route.id === correctionPage.id) correctionsPage();
-    else itemPage(route.id, route.tier, route.showHistory);
+    else if (route.id === 'neutral') neutralPage(route.pool, route.stage);
+    else chestPage();
     if (heroDialog.open) heroDialog.close();
     if (previous?.hero) {
       const trigger = heroTrigger?.isConnected ? heroTrigger : view.querySelector('h1');
@@ -321,7 +336,7 @@
         return;
       }
     }
-    if (keepTierFocus) view.querySelector('.archive-tier-nav [aria-current]')?.focus({ preventScroll: true });
+    if (neutralNav) view.querySelector(`[data-neutral-nav="${neutralNav}"] [aria-current]`)?.focus({ preventScroll: true });
     else if (focusHeading && document.activeElement !== search) {
       view.querySelector('h1').focus({ preventScroll: true });
       window.scrollTo(0, 0);

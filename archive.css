@@ -130,10 +130,8 @@
 .archive-item-rules dd { margin: 0; color: var(--archive-muted); max-width: 70ch; }
 .archive-item-rule-with-icon { display: flex; align-items: center; gap: .55rem; }
 .archive-tier-nav { margin-bottom: 1.1rem; }
-.archive-item-details { margin-bottom: 1rem; }
-.archive-item-details summary { color: var(--archive-accent); cursor: pointer; font-size: .9rem; }
-.archive-item-history[open] { border-inline-start: 1px solid var(--archive-line); padding-inline-start: .85rem; }
-.archive-item-history[open] > summary { margin-bottom: .75rem; }
+.archive-neutral-tabs { margin-bottom: 1.15rem; }
+.archive-pool-description { color: var(--archive-muted); margin: 0 0 1rem; }
 .archive-pool + .archive-pool { margin-top: 1.25rem; }
 .archive-pool h2 small { color: var(--archive-muted); font-size: .72em; font-weight: 500; padding-inline-start: .3rem; }
 .archive-item-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(194px, 1fr)); gap: .5rem; padding: 0; margin: .65rem 0 0; list-style: none; }
