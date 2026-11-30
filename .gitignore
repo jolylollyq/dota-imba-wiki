@@ -1,0 +1,8 @@
+# Local gallery and retired mockups
+/app.js
+/content.js
+/preview.webp
+/variant-*.js
+/variant-*.css
+!/variant-archive.css
+/assets/*.webp
