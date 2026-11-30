@@ -1,6 +1,7 @@
 (() => {
   const heroData = window.IMBA_ARCHIVE_HEROES || {};
   const awakening = window.IMBA_ARCHIVE_AWAKENING || {};
+  const talents = window.IMBA_ARCHIVE_TALENTS || {};
   const items = window.IMBA_ARCHIVE_ITEMS || {};
   const neutralItems = items.neutral || {};
   const equipmentPools = [
@@ -46,14 +47,15 @@
   }
 
   function currentRoute() {
-    const [pageId, key, rawStage] = location.hash.slice(1).split('/');
+    const [pageId, key, detail, savedStage] = location.hash.slice(1).split('/');
     if (pageId === 'heroes' && heroById.has(key)) {
-      const stage = Number(rawStage);
-      return { id: 'heroes', hero: heroById.get(key), stage: timings.includes(stage) ? stage : timings[0] };
+      const panel = detail === 'talents' ? 'talents' : 'awakening';
+      const stage = Number(panel === 'talents' ? savedStage : detail);
+      return { id: 'heroes', hero: heroById.get(key), panel, stage: timings.includes(stage) ? stage : timings[0] };
     }
     if (pageId === 'neutral') {
       const pool = key === 'pools' ? equipmentPools[0] : equipmentPools.find(entry => entry.id === key);
-      const stage = pool?.stages?.[Number(rawStage)] || pool?.stages?.[0];
+      const stage = pool?.stages?.[Number(detail)] || pool?.stages?.[0];
       return { id: 'neutral', pool, stage };
     }
     if (pageId === correctionPage.id) return { id: correctionPage.id };
@@ -190,44 +192,64 @@
     </section>`;
   }
 
-  function notesForStage(hero, stage) {
-    return corrections.filter(note => note.hero === hero.id && note.minute === stage);
-  }
-
   function updateBuffs(hero, stage) {
-    const stages = awakening.heroes?.[hero.id];
-    const entries = stages?.[stage] || [];
-    const stageNotes = notesForStage(hero, stage);
+    const entries = awakening.heroes?.[hero.id]?.[stage] || [];
     const panel = heroView.querySelector('.archive-buff-panel');
     heroView.querySelectorAll('.archive-stage-nav a').forEach(link => {
       if (Number(link.dataset.stage) === stage) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    panel.innerHTML = entries.length ? `<ul class="archive-buff-list">${entries.map(entry => {
-      if (typeof entry === 'string') return `<li><p>${escape(entry)}</p></li>`;
-      const notes = stageNotes.filter(note => note.title === entry.title);
-      const body = notes.length ? notes.map(correctionText).join('') : `<p>${escape(entry.text)}</p>`;
-      return `<li>${entry.title ? `<h3>${escape(entry.title)}</h3>` : ''}${body}</li>`;
-    }).join('')}</ul>` : `<p class="archive-empty">Для этой минуты пока нет описания.</p>`;
+    panel.innerHTML = entries.length ? `<ul class="archive-buff-list">${entries.map(entry => `<li>
+      <img class="archive-buff-icon" src="${escape(entry.icon)}" alt="" width="40" height="40" decoding="async">
+      <div><h3>${escape(entry.title)}</h3><p>${escape(entry.text)}</p>
+      ${entry.codeDate ? `<small class="archive-effect-date">По коду на ${escape(entry.codeDate)}</small>` : ''}</div>
+    </li>`).join('')}</ul>` : `<p class="archive-empty">На этой минуте новых усилений нет.</p>`;
   }
 
-  function showHeroDialog(hero, stage) {
+  function talentTree(hero) {
+    const levels = talents.heroes?.[hero.id] || [];
+    return `<ol class="archive-talent-tree" reversed>${levels.slice().reverse().map(({ level, options }) => `<li class="archive-talent-row">
+      <span class="archive-talent-level" aria-label="Уровень ${level}">${level}</span>
+      <ul>${options.map(option => `<li><strong>${escape(option.text)}</strong>${option.note ? `<p>${escape(option.note)}</p>` : ''}</li>`).join('')}</ul>
+    </li>`).join('')}</ol>`;
+  }
+
+  function updateHeroPanel({ hero, stage, panel }) {
+    const heroHash = `#heroes/${hero.id}`;
+    heroView.querySelectorAll('[data-hero-panel]').forEach(link => {
+      const linkPanel = link.dataset.heroPanel;
+      link.href = linkPanel === 'talents' ? `${heroHash}/talents${stage ? `/${stage}` : ''}` : `${heroHash}/${stage}`;
+      if (linkPanel === panel) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    heroView.querySelector('.archive-buffs').hidden = panel !== 'awakening';
+    heroView.querySelector('.archive-talents').hidden = panel !== 'talents';
+    if (panel === 'awakening') updateBuffs(hero, stage);
+  }
+
+  function showHeroDialog(heroRoute) {
+    const { hero } = heroRoute;
     heroView.innerHTML = `<header class="archive-view-header archive-hero-header">
         <img src="assets/heroes/${escape(hero.id)}.webp" alt="" width="256" height="144" decoding="async">
         <div><h1 id="archive-hero-dialog-title" tabindex="-1">${escape(heroName(hero))}</h1><p>${[heroName(hero) !== hero.name && hero.name, attributes[hero.attribute]].filter(Boolean).map(escape).join(' · ')}</p></div>
       </header>
       <div class="archive-hero-page">
-        <section class="archive-buffs" aria-labelledby="archive-buffs-title">
-          <h2 id="archive-buffs-title">Пробуждение</h2>
-          <nav class="archive-stage-nav" aria-label="Время получения усиления">${timings.map(minute => {
-            const hasNotes = notesForStage(hero, minute).length > 0;
-            return `<a href="#heroes/${escape(hero.id)}/${minute}" data-stage="${minute}"${hasNotes ? ` aria-label="${minute} мин, есть расхождения в подсказках"` : ''}>${minute} мин${hasNotes ? '<span class="archive-stage-note" aria-hidden="true"></span>' : ''}</a>`;
-          }).join('')}</nav>
-          <div class="archive-buff-panel" aria-live="polite"></div>
-        </section>
+        <div class="archive-hero-details">
+          <nav class="archive-hero-tabs" aria-label="Данные героя">
+            <a id="archive-buffs-title" data-hero-panel="awakening">Пробуждение</a>
+            <a id="archive-talents-title" data-hero-panel="talents">Таланты</a>
+          </nav>
+          <section class="archive-buffs" aria-labelledby="archive-buffs-title">
+            <nav class="archive-stage-nav" aria-label="Время получения усиления">${timings.map(minute => `<a href="#heroes/${escape(hero.id)}/${minute}" data-stage="${minute}">${minute} мин</a>`).join('')}</nav>
+            <div class="archive-buff-panel" aria-live="polite"></div>
+          </section>
+          <section class="archive-talents" aria-labelledby="archive-talents-title">
+            ${talentTree(hero)}
+          </section>
+        </div>
         ${heroStats(hero)}
       </div>`;
-    updateBuffs(hero, stage);
+    updateHeroPanel(heroRoute);
     if (!heroDialog.open) heroDialog.showModal();
     heroDialog.scrollTop = 0;
     heroView.querySelector('h1').focus({ preventScroll: true });
@@ -307,7 +329,7 @@
     const isRoster = route.id === 'heroes';
     main.classList.toggle('is-hero-roster', isRoster);
     if (heroDialog.open && route.hero && previous?.hero === route.hero) {
-      updateBuffs(route.hero, route.stage);
+      updateHeroPanel(route);
       return;
     }
     const navPage = pages.find(page => page.id === route.id) || correctionPage;
@@ -321,7 +343,7 @@
     if (isRoster) {
       if (previous?.id !== 'heroes') heroList();
       if (route.hero) {
-        showHeroDialog(route.hero, route.stage);
+        showHeroDialog(route);
         return;
       }
     } else if (route.id === correctionPage.id) correctionsPage();
@@ -361,10 +383,10 @@
   });
 
   heroDialog.addEventListener('click', event => {
-    const stage = event.target.closest('[data-stage]');
-    if (stage && plainClick(event)) {
+    const link = event.target.closest('[data-stage], [data-hero-panel]');
+    if (link && plainClick(event)) {
       event.preventDefault();
-      history.replaceState(history.state, '', stage.hash);
+      history.replaceState(history.state, '', link.hash);
       render();
     }
     if (event.target === heroDialog) {

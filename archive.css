@@ -103,14 +103,27 @@
 .archive-hero-page { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(17rem, 1fr); gap: clamp(1.4rem, 3.2vw, 2.8rem); align-items: start; }
 .archive-hero-page h2, .archive-pool h2 { font-size: 1.2rem; line-height: 1.3; margin: 0; }
 .archive-section-hint { max-width: 68ch; margin: .3rem 0 .7rem; color: var(--archive-muted); font-size: .87rem; }
-.archive-stage-nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem; border-bottom: 1px solid var(--archive-line); margin: .7rem 0 .35rem; }
+.archive-hero-tabs { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 1px solid var(--archive-line); }
+.archive-hero-tabs a { display: flex; align-items: center; min-height: 44px; padding: .4rem .8rem; color: var(--archive-muted); background: var(--archive-panel); border-radius: 5px 5px 0 0; border-bottom: 2px solid transparent; font-weight: 650; text-decoration: none; }
+.archive-hero-tabs a:is([aria-current], :hover) { color: var(--archive-text); background: var(--archive-focus); }
+.archive-hero-tabs a[aria-current] { border-bottom-color: var(--archive-accent); }
+.archive-stage-nav { display: flex; flex-wrap: wrap; gap: .2rem 1rem; border-bottom: 1px solid var(--archive-line); margin: .45rem 0 .35rem; }
 .archive-stage-nav a { display: flex; align-items: center; min-height: 44px; padding: .35rem .5rem; font-size: .91rem; font-weight: 600; border-bottom: 2px solid transparent; color: var(--archive-muted); text-decoration: none; }
 .archive-stage-nav a:is([aria-current], :hover) { color: var(--archive-text); background: var(--archive-panel); }
 .archive-stage-nav a[aria-current] { border-bottom-color: var(--archive-accent); }
 .archive-buff-list { padding: 0; margin: 0; list-style: none; }
-.archive-buff-list li { padding: .75rem 0; border-bottom: 1px solid var(--archive-line); }
+.archive-buff-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; align-items: start; padding: .75rem 0; border-bottom: 1px solid var(--archive-line); }
+.archive-buff-icon { width: clamp(32px, 8vw, 40px); height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--archive-line); border-radius: 4px; }
 .archive-buff-list h3 { font-size: .96rem; line-height: 1.35; margin: 0 0 .2rem; }
 .archive-buff-list p { margin: 0; color: var(--archive-muted); white-space: pre-line; overflow-wrap: anywhere; }
+.archive-effect-date { display: block; color: var(--archive-muted); font-size: .76rem; margin-top: .3rem; }
+.archive-talent-tree, .archive-talent-row ul { padding: 0; margin: 0; list-style: none; }
+.archive-talent-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; align-items: start; padding: .65rem 0; border-bottom: 1px solid var(--archive-line); }
+.archive-talent-level { display: grid; place-items: center; min-height: 2rem; border: 1px solid var(--archive-line); border-radius: 50%; background: var(--archive-panel); color: var(--archive-accent); font-weight: 700; font-size: .82rem; }
+.archive-talent-row ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; }
+.archive-talent-row ul > li { min-width: 0; padding: .48rem .57rem; background: var(--archive-panel); border: 1px solid var(--archive-line); border-radius: 4px; overflow-wrap: anywhere; }
+.archive-talent-row strong { display: block; font-weight: 620; font-size: .9rem; }
+.archive-talent-row p { color: var(--archive-muted); font-size: .8rem; margin: .35rem 0 0; }
 .archive-stats { border: 1px solid var(--archive-line); border-radius: 6px; padding: 1rem 1.05rem 1.1rem; background: var(--archive-panel); }
 .archive-attributes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: 1rem 0 .55rem; }
 .archive-attributes > div { border: 1px solid var(--archive-line); border-radius: 4px; padding: .45rem .35rem .5rem; text-align: center; }
@@ -153,7 +166,6 @@
 .archive-item-page > .archive-correction { margin: -.35rem 0 1.15rem; }
 .archive-item-list .archive-correction { margin-top: .4rem; }
 .archive-item-list .archive-correction-compare { grid-template-columns: minmax(0, 1fr); }
-.archive-stage-note { width: 5px; height: 5px; border-radius: 50%; background: #bcb296; margin-inline-start: .35rem; }
 .archive-tooltip-index { max-width: 920px; }
 .archive-correction-entry { border-top: 1px solid var(--archive-line); padding: 1rem 0 1.2rem; }
 .archive-correction-entry h2 { margin: .24rem 0 .4rem; font-size: 1.2rem; }
@@ -253,4 +265,8 @@
 @media (max-width: 479px) and (max-height: 740px) {
   .archive-hero-list:not(.is-single-group) { --roster-columns: 12; }
   .archive-hero-list:not(.is-single-group) .archive-roster-grid { gap: 1px; }
+}
+
+@media (max-width: 430px) {
+  .archive-talent-row ul { grid-template-columns: minmax(0, 1fr); }
 }
