@@ -1,6 +1,14 @@
 // Current data from Workshop 3320645051 and historical pools from the 15 November 2026 extraction.
 window.IMBA_ARCHIVE_ITEMS = {
   "neutral": {
+    "equipmentRewards": [
+      {
+        "id": "item_aghanims_shard",
+        "name": "Aghanim’s Shard",
+        "level": 2,
+        "description": "В пуле II уровня на 15 ноября. Мог выпасть из сундука экипировки до старта матча и на 10:00."
+      }
+    ],
     "summary": "Нейтральные предметы можно выбрать из сундуков, которые выдаются до старта и во время матча.",
     "rules": [
       {

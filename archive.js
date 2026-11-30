@@ -262,19 +262,25 @@
     const tiers = data.tiers || [];
     const groups = data.waves || tiers;
     const selected = groups[tierIndex];
-    const displayedPools = selected?.levels ? selected.levels.map(level => tiers[level - 1]).filter(Boolean) : [selected || { items: data.items }];
-    const historyTitle = type === 'neutral' ? 'Пулы по времени на 15 ноября 2026' : 'Пул по правилам на 15 ноября 2026';
-    const notice = type === 'neutral' ? 'Пулы по времени в текущей версии уточняются.' : 'Точный пул в текущей версии уточняется.';
+    const equipmentRewards = data.equipmentRewards || [];
+    const displayedPools = selected?.levels ? selected.levels.flatMap(level => {
+      const tier = tiers[level - 1];
+      if (!tier) return [];
+      return { ...tier, items: [...tier.items, ...equipmentRewards.filter(reward => reward.level === level)] };
+    }) : [selected || { items: data.items }];
+    const notice = type === 'neutral' ? 'Пулы по времени в текущей версии уточняются.' : 'Список предметов на 15 ноября 2026. Точный пул текущей версии уточняется.';
+    const rules = [...(current.rules || []), ...equipmentRewards.map(reward => ({ title: reward.name, item: reward.id, text: reward.description }))];
+    const historyPools = displayedPools.map((pool, index) => poolSection(pool, pool.title || 'Предметы из сундука', `archive-pool-title-${index}`)).join('');
     view.innerHTML = `<header class="archive-view-header"><h1 tabindex="-1">${pages.find(page => page.id === type).title}</h1>${current.summary ? `<p>${escape(current.summary)}</p>` : ''}</header>
       <div class="archive-item-page">
-        ${itemRules(current.rules || [])}
+        ${itemRules(rules)}
         <p class="archive-section-hint">${notice}</p>
-        <details class="archive-item-details archive-item-history"${showHistory || type === 'chest' ? ' open' : ''}>
-          <summary>${historyTitle}</summary>
-          ${groups.length ? `<nav class="archive-stage-nav archive-tier-nav" aria-label="Пулы по времени на 15 ноября">${groups.map((entry, index) => `<a href="#${type}/${index + 1}"${index === tierIndex ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>` : ''}
+        ${type === 'neutral' ? `<details class="archive-item-details archive-item-history"${showHistory ? ' open' : ''}>
+          <summary>Пулы по времени на 15 ноября 2026</summary>
+          <nav class="archive-stage-nav archive-tier-nav" aria-label="Пулы по времени на 15 ноября">${groups.map((entry, index) => `<a href="#neutral/${index + 1}"${index === tierIndex ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>
           ${selected?.description ? `<p class="archive-section-hint">${escape(selected.description)}</p>` : ''}
-          ${displayedPools.map((pool, index) => poolSection(pool, pool.title || 'Пул предметов', `archive-pool-title-${index}`)).join('')}
-        </details>
+          ${historyPools}
+        </details>` : historyPools}
         ${current.items?.length ? poolSection(current, 'Каталог предметов', 'archive-current-pool', true) : ''}
       </div>`;
   }
