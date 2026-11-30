@@ -159,7 +159,7 @@
       || (first.minute ?? 0) - (second.minute ?? 0));
     view.innerHTML = `<header class="archive-view-header">
         <h1 tabindex="-1">${correctionPage.title}</h1>
-      <p>По обновлению от 27 ноября 2026.</p>
+      <p>Проверено по сборке от 29 ноября 2026.</p>
       </header>
       <div class="archive-tooltip-index">${sorted.map(correction => {
         const hero = heroById.get(correction.hero);
@@ -186,7 +186,7 @@
     ];
     return `<section class="archive-stats" aria-labelledby="archive-stats-title">
       <h2 id="archive-stats-title">Статы на старте</h2>
-      <p class="archive-section-hint">1-й уровень без усилений и предметов</p>
+      <p class="archive-section-hint">1-й уровень без Пробуждений, рун и предметов</p>
       <dl class="archive-attributes">${['strength', 'agility', 'intellect'].map(key => `<div><dt>${attributeIcon(key)}${attributes[key]}</dt><dd>${displayNumber(stats[key])}${Number.isFinite(stats[`${key}Gain`]) ? `<small>+${displayNumber(stats[`${key}Gain`])} за ур.</small>` : ''}</dd></div>`).join('')}</dl>
       <dl class="archive-stat-rows">${rows.map(([title, value]) => `<div><dt>${title}</dt><dd>${typeof value === 'string' ? escape(value) : displayNumber(value)}</dd></div>`).join('')}</dl>
     </section>`;
@@ -201,8 +201,7 @@
     });
     panel.innerHTML = entries.length ? `<ul class="archive-buff-list">${entries.map(entry => `<li>
       <img class="archive-buff-icon" src="${escape(entry.icon)}" alt="" width="40" height="40" decoding="async">
-      <div><h3>${escape(entry.title)}</h3><p>${escape(entry.text)}</p>
-      ${entry.codeDate ? `<small class="archive-effect-date">По коду на ${escape(entry.codeDate)}</small>` : ''}</div>
+      <div><h3>${escape(entry.title)}</h3><p>${escape(entry.text)}</p></div>
     </li>`).join('')}</ul>` : `<p class="archive-empty">На этой минуте новых усилений нет.</p>`;
   }
 
@@ -288,11 +287,11 @@
       if (!tier) return [];
       return { ...tier, items: [...tier.items, ...rewards.filter(reward => reward.level === level)] };
     });
-    return `<p class="archive-section-hint">Состав пулов и условия выдачи на 15 ноября 2026.</p>
-      <nav class="archive-stage-nav archive-tier-nav" data-neutral-nav="pool" aria-label="Когда выдаётся сундук">${equipmentPools.map(entry => `<a href="#neutral/${entry.id}"${pool === entry ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>
+    return `<nav class="archive-stage-nav archive-tier-nav" data-neutral-nav="pool" aria-label="Когда выдаётся сундук">${equipmentPools.map(entry => `<a href="#neutral/${entry.id}"${pool === entry ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>
       <p class="archive-pool-description">${escape(pool.description)}</p>
       ${stage ? `<nav class="archive-stage-nav archive-tier-nav" data-neutral-nav="stage" aria-label="Время награды за Рошана">${pool.stages.map((entry, index) => `<a href="#neutral/${pool.id}/${index}"${stage === entry ? ' aria-current="true"' : ''}>${escape(entry.title)}</a>`).join('')}</nav>` : ''}
-      ${tiers.map((tier, index) => poolSection(tier, tier.title, `archive-pool-title-${index}`)).join('')}`;
+      ${tiers.map((tier, index) => poolSection(tier, tier.title, `archive-pool-title-${index}`)).join('')}
+      ${pool.fixedItems?.length ? poolSection({ items: pool.fixedItems, poolSize: pool.fixedItems.length }, 'Особый предмет', 'archive-pool-fixed-items') : ''}`;
   }
 
   function neutralPage(pool, stage) {
@@ -315,7 +314,6 @@
     view.innerHTML = `<header class="archive-view-header"><h1 tabindex="-1">Стартовый сундук</h1>${current.summary ? `<p>${escape(current.summary)}</p>` : ''}</header>
       <div class="archive-item-page">
         ${itemRules(current.rules || [])}
-        <p class="archive-section-hint">Список предметов на 15 ноября 2026. Точный пул текущей версии уточняется.</p>
         ${poolSection(data, 'Предметы из сундука', 'archive-chest-pool')}
       </div>`;
   }

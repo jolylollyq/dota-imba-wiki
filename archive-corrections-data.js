@@ -1,4 +1,4 @@
-// Current Workshop 3320645051 tooltips and item data, update of 27 November 2026.
+// Differences between the in-game Russian text and Workshop 3320645051 mechanics.
 window.IMBA_ARCHIVE_CORRECTIONS = [
   {
     "hero": "alchemist",
@@ -7,8 +7,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "0",
     "actual": "Базовый интервал атаки сокращается на 0,1 сек.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:172; resource/addon_schinese.txt:172",
+    "basis": "code",
+    "source": "hero/hero_alchemist/modifier_alchemist_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:172"
   },
   {
@@ -18,8 +18,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "0",
     "actual": "Интервал между выстрелами сокращается на 0,3 сек.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:315; resource/addon_schinese.txt:315",
+    "basis": "code",
+    "source": "hero/hero_rattletrap/modifier_rattletrap_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:315"
   },
   {
@@ -29,8 +29,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "+100/200/300 к урону",
     "actual": "+100/200/300 к урону. Взрыв нацеливается на выбранную область радиусом 500.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:641; resource/addon_schinese.txt:641",
+    "basis": "code",
+    "source": "hero/hero_ancient_apparition/ancient_apparition_ice_blast.lua",
     "tooltipSource": "resource/addon_russian.txt:640"
   },
   {
@@ -40,8 +40,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "+50/100/150/200 к урону щита, +500 к дальности применения",
     "actual": "Щит поглощает дополнительно 50/100/150/200 урона. +500 к дальности применения.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:692; resource/addon_schinese.txt:692",
+    "basis": "code",
+    "source": "hero/hero_abaddon/modifier_abaddon_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:691"
   },
   {
@@ -51,8 +51,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "+550 к радиусу",
     "actual": "+550 к радиусу. Перезарядка сокращается на 50%.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:670; resource/addon_schinese.txt:670",
+    "basis": "code",
+    "source": "hero/hero_dark_seer/modifier_dark_seer_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:669"
   },
   {
@@ -62,8 +62,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "+50/100/150/200 к урону, +50/100/150/200 к урону",
     "actual": "+50/100/150/200 к урону.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:624; resource/addon_schinese.txt:624",
+    "basis": "code",
+    "source": "hero/hero_death_prophet/modifier_death_prophet_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:623",
     "detail": "В русской подсказке прибавка продублирована."
   },
@@ -74,8 +74,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "-50% cd",
     "actual": "+100 к урону от атак духов. Перезарядка сокращается на 50%.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:627; resource/addon_schinese.txt:627",
+    "basis": "code",
+    "source": "hero/hero_death_prophet/modifier_death_prophet_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:626"
   },
   {
@@ -85,8 +85,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "+1600 к дальности",
     "actual": "+1600 к дальности и +100/200/300/400 к урону.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:198; resource/addon_schinese.txt:198",
+    "basis": "code",
+    "source": "hero/hero_earthshaker/modifier_earthshaker_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:198"
   },
   {
@@ -96,8 +96,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "конические расщелины",
     "actual": "Создаёт конус из разломов. +30% от максимального здоровья цели к урону.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:532; resource/addon_schinese.txt:532",
+    "basis": "code",
+    "source": "hero/hero_elder_titan/modifier_elder_titan_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:531"
   },
   {
@@ -105,21 +105,21 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "minute": 0,
     "title": "Midnight Pulse",
     "tooltip": "+150 к урону в секунду",
-    "actual": "Урон удваивается.",
+    "actual": "Удваивает базовый урон и урон, зависящий от здоровья цели.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:502; resource/addon_schinese.txt:502",
+    "basis": "code",
+    "source": "hero/hero_enigma/modifier_enigma_awaken.lua:57-83",
     "tooltipSource": "resource/addon_russian.txt:501"
   },
   {
     "hero": "enigma",
     "minute": 10,
     "title": "Black Hole",
-    "tooltip": "+420 к радиусу действия, Круговой Чёрная дыра",
-    "actual": "Перезарядка сокращается на 50%.",
+    "tooltip": "+420 к радиусу действия，Круговой Чёрная дыра",
+    "actual": "Радиус действия, радиус обзора и радиус эффекта Aghanim’s Scepter увеличиваются на 1 000. Перезарядка сокращается вдвое.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:505; resource/addon_schinese.txt:505",
+    "basis": "code",
+    "source": "hero/hero_enigma/modifier_enigma_awaken.lua:110-140",
     "tooltipSource": "resource/addon_russian.txt:504",
     "detail": "Английская и китайская подсказки подтверждают сокращение перезарядки и круговой эффект. Прибавка к радиусу указана только в русской подсказке."
   },
@@ -130,8 +130,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "+150 к урону",
     "actual": "+150 к урону от атак.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:327; resource/addon_schinese.txt:327",
+    "basis": "code",
+    "source": "hero/hero_faceless_void/modifier_faceless_void_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:327"
   },
   {
@@ -141,8 +141,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "неуязвимость на 3 сек. при получении смертельного урона",
     "actual": "При смертельном уроне даёт неуязвимость на 3 сек. Перезарядка: 120 сек.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:302; resource/addon_schinese.txt:302",
+    "basis": "code",
+    "source": "hero/hero_huskar/huskar_berserkers_blood.lua",
     "tooltipSource": "resource/addon_russian.txt:302"
   },
   {
@@ -152,8 +152,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "сильное снятие эффектов при получении смертельного урона",
     "actual": "При смертельном уроне срабатывает сильное развеивание. Перезарядка сокращается до 20 сек.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:304; resource/addon_schinese.txt:304",
+    "basis": "code",
+    "source": "hero/hero_huskar/huskar_berserkers_blood.lua",
     "tooltipSource": "resource/addon_russian.txt:304"
   },
   {
@@ -163,8 +163,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "повторно применяется через 0",
     "actual": "Применяется повторно через 0,3 сек.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:372; resource/addon_schinese.txt:372",
+    "basis": "code",
+    "source": "rule/respell_table.lua",
     "tooltipSource": "resource/addon_russian.txt:372"
   },
   {
@@ -172,10 +172,10 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "minute": 0,
     "title": "Power Cogs",
     "tooltip": "3-канцовая шасцярня",
-    "actual": "Создаёт три кольца шестерёнок.",
+    "actual": "Создаёт три концентрических кольца. На внешнем кольце появляются два набора шестерёнок со смещением.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:317; resource/addon_schinese.txt:317",
+    "basis": "code",
+    "source": "hero/hero_rattletrap/modifier_rattletrap_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:317"
   },
   {
@@ -185,8 +185,8 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "-50% cd",
     "actual": "+90 к урону. Перезарядка сокращается на 50%.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:318; resource/addon_schinese.txt:318",
+    "basis": "code",
+    "source": "hero/hero_rattletrap/modifier_rattletrap_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:318"
   },
   {
@@ -196,30 +196,19 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "tooltip": "+200 к урону",
     "actual": "+200 к урону. Выпускает по цели три ракеты.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:319; resource/addon_schinese.txt:319",
+    "basis": "code",
+    "source": "hero/hero_rattletrap/modifier_rattletrap_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:319"
-  },
-  {
-    "hero": "elder_titan",
-    "minute": 0,
-    "title": "Echo Stomp",
-    "tooltip": "+80/120/160/200 к урону",
-    "actual": "+80/120/160/200 к урону и +1 заряд.",
-    "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:530; resource/addon_schinese.txt:530",
-    "tooltipSource": "resource/addon_russian.txt:529"
   },
   {
     "hero": "gyrocopter",
     "minute": 15,
     "title": "Call Down",
     "tooltip": "Создает кольцо из снарядов, которое активируется дважды подряд",
-    "actual": "Одновременно запускает два кольца ракет.",
+    "actual": "Выпускает два залпа по восьми направлениям. Второй залп начинается через 0,4 сек.",
     "status": "current",
-    "basis": "tooltip",
-    "source": "resource/addon_english.txt:592; resource/addon_schinese.txt:592",
+    "basis": "code",
+    "source": "rule/respell_table.lua:208-213",
     "tooltipSource": "resource/addon_russian.txt:591"
   },
   {
@@ -228,20 +217,20 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Sacrifice",
     "actual": "Максимум зарядов увеличивается на три, а перезарядка сокращается на 50%.",
     "tooltip": "+3 урона в секунду, -50% cd",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:483, resource/addon_schinese.txt:483",
+    "source": "hero/hero_lich/lich_sacrifice.lua",
     "tooltipSource": "resource/addon_russian.txt:482"
   },
   {
     "hero": "medusa",
     "minute": 0,
     "title": "Mystic Snake",
-    "actual": "Кроме прибавки к урону, Mystic Snake получает +1/2/3/4 к числу отскоков.",
+    "actual": "Базовый урон увеличивается на 100/150/200/250. Число отскоков увеличивается на 1/2/3/4.",
     "tooltip": "+100/150/200/250 к базовому урону",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:380, resource/addon_schinese.txt:380",
+    "source": "hero/hero_medusa/modifier_medusa_awaken.lua:133-150",
     "tooltipSource": "resource/addon_russian.txt:380"
   },
   {
@@ -250,9 +239,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Onslaught",
     "actual": "Onslaught получает +50/100/150/200 к урону и срабатывает без разгона перед рывком.",
     "tooltip": "+50/100/150/200 к урону",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:727, resource/addon_schinese.txt:727",
+    "source": "hero/hero_primal_beast/modifier_primal_beast_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:726"
   },
   {
@@ -261,9 +250,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Trample",
     "actual": "Trample получает +10/20/30/40 к базовому урону и действует на 15 секунд дольше.",
     "tooltip": "+10/20/30/40 к базовому урону, Без времени подготовки",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:728, resource/addon_schinese.txt:728",
+    "source": "hero/hero_primal_beast/modifier_primal_beast_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:727"
   },
   {
@@ -272,31 +261,31 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Pulverize",
     "actual": "Интервал между ударами Pulverize составляет 0,3 секунды.",
     "tooltip": "0.3s эффект удваивается",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:732, resource/addon_schinese.txt:732",
+    "source": "hero/hero_primal_beast/modifier_primal_beast_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:731"
   },
   {
     "hero": "riki",
     "minute": 15,
     "title": "Tricks of the Trade",
-    "actual": "Радиус действия Tricks of the Trade увеличивается на 450.",
+    "actual": "Радиус увеличивается на 450, а бонус ловкости — ещё на 400 процентных пунктов.",
     "tooltip": "+400 к ловкости, +500 к дальности применения",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:566, resource/addon_schinese.txt:566",
+    "source": "hero/hero_riki/modifier_riki_awaken.lua:60-79",
     "tooltipSource": "resource/addon_russian.txt:565"
   },
   {
     "hero": "shadow_demon",
     "minute": 0,
     "title": "Shadow Poison",
-    "actual": "Shadow Poison получает два дополнительных заряда и +150 к урону при попадании. Способность не тратит ману.",
+    "actual": "У Shadow Poison три заряда. При попадании наносит на 150 больше урона и не расходует ману.",
     "tooltip": "+2 заряда",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:420, resource/addon_schinese.txt:420",
+    "source": "hero/hero_shadow_demon/modifier_shadow_demon_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:420"
   },
   {
@@ -305,9 +294,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Shadow Poison",
     "actual": "Предел числа стаков яда, которые удваивают накопленный урон, увеличивается на три.",
     "tooltip": "+ 3 Ущерб удваивается",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:421, resource/addon_schinese.txt:421",
+    "source": "hero/hero_shadow_demon/modifier_shadow_demon_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:421"
   },
   {
@@ -316,9 +305,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Dark Pact",
     "actual": "Dark Pact применяется повторно через 1,5 секунды.",
     "tooltip": "повторно применяется через 1",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:231, resource/addon_schinese.txt:231",
+    "source": "rule/respell_table.lua:63-67",
     "tooltipSource": "resource/addon_russian.txt:231"
   },
   {
@@ -327,9 +316,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Lil' Shredder",
     "actual": "Lil’ Shredder получает +30 к числу атак и +60 секунд к длительности.",
     "tooltip": "+30 к количеству атак",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:528, resource/addon_schinese.txt:528",
+    "source": "hero/hero_snapfire/modifier_snapfire_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:527"
   },
   {
@@ -338,9 +327,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Lil' Shredder",
     "actual": "Lil’ Shredder получает 10 дополнительных целей для выстрелов.",
     "tooltip": "+10 цели для связывания",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:529, resource/addon_schinese.txt:529",
+    "source": "hero/hero_snapfire/modifier_snapfire_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:528"
   },
   {
@@ -349,9 +338,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Greater Bash",
     "actual": "Шанс срабатывания Greater Bash повышается до 100%.",
     "tooltip": "100% шанс на критический удар",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:113, resource/addon_schinese.txt:113",
+    "source": "hero/hero_spirit_breaker/modifier_spirit_breaker_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:113"
   },
   {
@@ -360,9 +349,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Ball Lightning",
     "actual": "Ball Lightning получает +15 к урону.",
     "tooltip": "+30 ранить",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:457, resource/addon_schinese.txt:457",
+    "source": "hero/hero_storm_spirit/modifier_storm_spirit_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:457"
   },
   {
@@ -371,9 +360,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Overload",
     "actual": "Overload получает +100 к урону.",
     "tooltip": "+15 ранить",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:456, resource/addon_schinese.txt:456",
+    "source": "hero/hero_storm_spirit/modifier_storm_spirit_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:456"
   },
   {
@@ -382,20 +371,20 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Ball Lightning",
     "actual": "Ball Lightning получает +30 к урону.",
     "tooltip": "+400 радиус действия",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:458, resource/addon_schinese.txt:458",
+    "source": "hero/hero_storm_spirit/modifier_storm_spirit_awaken.lua",
     "tooltipSource": "resource/addon_russian.txt:458"
   },
   {
     "hero": "storm_spirit",
     "minute": 15,
     "title": "Electric Vortex",
-    "actual": "Радиус действия Electric Vortex увеличивается на 400.",
+    "actual": "Дальность применения и расстояние притягивания увеличиваются на 400. С Aghanim’s Scepter радиус тоже увеличивается на 400.",
     "tooltip": "+50 к восстановлению маны в секунду",
-    "basis": "tooltip",
+    "basis": "code",
     "status": "current",
-    "source": "resource/addon_english.txt:459, resource/addon_schinese.txt:459",
+    "source": "hero/hero_storm_spirit/modifier_storm_spirit_awaken.lua:61-99",
     "tooltipSource": "resource/addon_russian.txt:459"
   },
   {
@@ -404,9 +393,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Proximity Mines",
     "tooltip": "снят лимит стаков",
     "actual": "Мины можно ставить рядом. Они могут передвигаться со скоростью 100.",
-    "source": "npc_units_custom.txt:230–231, addon_english.txt",
+    "source": "hero/hero_techies/techies_land_mines.lua:19-30",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "detail": "У мины в актуальной конфигурации указаны наземное передвижение и скорость 100.",
     "tooltipSource": "resource/addon_russian.txt:433"
   },
@@ -416,9 +405,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Metamorphosis",
     "tooltip": "Способность становится пассивной",
     "actual": "Превращение становится пассивным и даёт +60 к урону от атак.",
-    "source": "addon_english.txt:213, addon_schinese.txt:213",
+    "source": "hero/hero_terrorblade/modifier_terrorblade_awaken.lua",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:213"
   },
   {
@@ -427,9 +416,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Metamorphosis",
     "tooltip": "+300 к дальности атаки",
     "actual": "+300 к дальности атаки и +200 к урону от атак.",
-    "source": "addon_english.txt:215, addon_schinese.txt:215",
+    "source": "hero/hero_terrorblade/modifier_terrorblade_awaken.lua",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:215"
   },
   {
@@ -438,9 +427,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Eyes In The Forest",
     "tooltip": "только 5 сек. восстановления заряда, +100 урона в секунду, +9999 сек. длительности",
     "actual": "Восстановление заряда занимает 5 сек. Максимум зарядов увеличивается на 100, а длительность на 9 999 сек.",
-    "source": "addon_english.txt:551, addon_schinese.txt:551",
+    "source": "hero/hero_treant/modifier_treant_awaken.lua",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:550"
   },
   {
@@ -448,10 +437,10 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "minute": 0,
     "title": "Snowball",
     "tooltip": "Глобальная дальность применения",
-    "actual": "Дальность применения глобальная. Скорость снежного кома удваивается.",
-    "source": "addon_english.txt:78, addon_schinese.txt:78",
+    "actual": "Дальность применения увеличивается до 23 333, а скорость снежного кома удваивается.",
+    "source": "hero/hero_tusk/modifier_tusk_awaken.lua:22-24",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:78"
   },
   {
@@ -459,10 +448,10 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "minute": 0,
     "title": "Magic Missile",
     "tooltip": "-50% cd",
-    "actual": "Перезарядка сокращается на 50%, к урону добавляется 50/150/200/250.",
-    "source": "addon_english.txt:244, addon_schinese.txt:244",
+    "actual": "Наносит на 50/100/150/200 больше урона. Перезарядка сокращается вдвое.",
+    "source": "hero/hero_vengefulspirit/modifier_vengefulspirit_awaken.lua",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:244"
   },
   {
@@ -471,9 +460,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Nether Swap",
     "tooltip": "-50% cd",
     "actual": "Перезарядка сокращается на 50%. После обмена герой неуязвим 3 сек.",
-    "source": "addon_english.txt:248, addon_schinese.txt:248",
+    "source": "hero/hero_vengefulspirit/vengefulspirit_nether_swap.lua:28-65",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:248"
   },
   {
@@ -481,10 +470,10 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "minute": 10,
     "title": "Noxious Plague",
     "tooltip": "+1000 к начальному урону",
-    "actual": "+1 000 к начальному урону и дополнительный урон в размере 10% от максимального здоровья цели.",
-    "source": "addon_english.txt:158, addon_schinese.txt:158",
+    "actual": "Начальный урон увеличивается на 1 000. В каждую секунду действия яд дополнительно наносит 10% от максимального здоровья цели.",
+    "source": "hero/hero_venomancer/modifier_venomancer_awaken.lua:29-57",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:158"
   },
   {
@@ -492,10 +481,10 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "minute": 0,
     "title": "Voodoo Restoration",
     "tooltip": "удваивает эффект",
-    "actual": "Лечение удваивается. Способность не расходует ману.",
-    "source": "addon_english.txt:255, addon_schinese.txt:255",
+    "actual": "Лечит вдвое сильнее и не расходует ману.",
+    "source": "hero/hero_witch_doctor/modifier_witch_doctor_awaken.lua:47-68",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:255"
   },
   {
@@ -504,9 +493,9 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Death Ward",
     "tooltip": "+1000 к дальности применения",
     "actual": "+1 000 к дальности применения. Вокруг выбранной точки появляются четыре тотема на расстоянии 250.",
-    "source": "addon_english.txt:257, addon_schinese.txt:257",
+    "source": "hero/hero_witch_doctor/modifier_witch_doctor_awaken.lua",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "tooltipSource": "resource/addon_russian.txt:257"
   },
   {
@@ -514,10 +503,10 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "item": "item_minotaur_horn_im",
     "title": "Minotaur Horn",
     "tooltip": "Автоматически срабатывает при снижении здоровья ниже 50%: Накладывает слабое рассеивание",
-    "actual": "При снижении здоровья ниже 50% срабатывает рассеивание. Герой получает 50% сопротивления магии, защиту от чистого и отражённого урона и иммунитет к ослаблениям.",
-    "source": "addon_english.txt:962, addon_schinese.txt:962",
+    "actual": "Когда после урона остаётся 50% здоровья или меньше, предмет снимает ослабления. На 2 сек. герой получает 50% сопротивления магии, иммунитет к ослаблениям и защиту от чистого урона. Его атаки в это время не отражаются.",
+    "source": "items/item_minotaur_horn.lua:36-117; scripts/npc/npc_items_custom.txt:1758-1759",
     "status": "current",
-    "basis": "tooltip",
+    "basis": "code",
     "detail": "В актуальной конфигурации указан порог 50% здоровья и длительность 2 сек.",
     "tooltipSource": "resource/addon_russian.txt:960"
   },
@@ -527,9 +516,161 @@ window.IMBA_ARCHIVE_CORRECTIONS = [
     "title": "Harmonizer",
     "tooltip": "Паляпшае навыкі на 25%",
     "actual": "Предмет даёт +25% к усилению заклинаний.",
-    "source": "npc_items_custom.txt:2039–2042",
-    "basis": "config",
+    "source": "items/item_harmonizer.lua:19-39",
+    "basis": "code",
     "status": "current",
     "tooltipSource": "resource/addon_russian.txt:1001"
+  },
+  {
+    "hero": "chaos_knight",
+    "minute": 15,
+    "title": "Chaos Strike",
+    "tooltip": "Двойной эффект",
+    "actual": "Удваивает шанс критического удара, минимальный и максимальный множители крита и вампиризм. Усиление распространяется на иллюзии Chaos Knight.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_chaos_knight/modifier_chaos_knight_awaken.lua:7-24",
+    "tooltipSource": "resource/addon_russian.txt:444"
+  },
+  {
+    "hero": "crystal_maiden",
+    "minute": 10,
+    "title": "Freezing Field",
+    "tooltip": "+60% к общему количеству взрывов, только 20 сек. cd",
+    "actual": "Число взрывов удваивается относительно исходного. Перезарядка — 20 сек.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_crystal_maiden/modifier_crystal_maiden_awaken.lua:64-90",
+    "tooltipSource": "resource/addon_russian.txt:472"
+  },
+  {
+    "hero": "crystal_maiden",
+    "minute": 15,
+    "title": "Freezing Field",
+    "tooltip": "+250% к общему количеству взрывов",
+    "actual": "Число взрывов увеличивается в 4,5 раза относительно исходного.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_crystal_maiden/modifier_crystal_maiden_awaken.lua:64-90",
+    "tooltipSource": "resource/addon_russian.txt:473"
+  },
+  {
+    "hero": "dark_seer",
+    "minute": 15,
+    "title": "Wall of Replica",
+    "tooltip": "Рашомон",
+    "actual": "Создаёт 8 стен. Одна появляется в выбранном направлении, ещё 7 — вокруг Dark Seer с шагом 45°.",
+    "status": "current",
+    "basis": "code",
+    "source": "rule/respell_table.lua:221-225",
+    "tooltipSource": "resource/addon_russian.txt:670"
+  },
+  {
+    "hero": "lone_druid",
+    "minute": 10,
+    "title": "True Form",
+    "tooltip": "100% опутывание，бонус к броне и здоровью удвоен",
+    "actual": "Удваивает бонусы к броне, здоровью и урону атаки в True Form.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_lone_druid/modifier_lone_druid_awaken.lua:171-191",
+    "tooltipSource": "resource/addon_russian.txt:762"
+  },
+  {
+    "hero": "muerta",
+    "minute": 0,
+    "title": "Gunslinger",
+    "tooltip": "+4 цели для связывания",
+    "actual": "При срабатывании делает пять дополнительных выстрелов. Сначала выбирает разных видимых врагов поблизости. Если целей не хватает, оставшиеся выстрелы летят в исходную цель.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_muerta/muerta_gunslinger.lua:75-169",
+    "tooltipSource": "resource/addon_russian.txt:826"
+  },
+  {
+    "hero": "razor",
+    "minute": 0,
+    "title": "Unstable Current",
+    "tooltip": "Двойной эффект",
+    "actual": "Удваивает пассивный бонус Razor к скорости передвижения.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_razor/modifier_razor_awaken.lua:59-81",
+    "tooltipSource": "resource/addon_russian.txt:230"
+  },
+  {
+    "hero": "shadow_shaman",
+    "minute": 10,
+    "title": "Shackles",
+    "tooltip": "удваивает урон，Длительность удваивается，+4 цели для связывания",
+    "actual": "Удваивает суммарный урон и время удержания. Связывает до четырёх дополнительных видимых врагов рядом с основной целью.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_shadow_shaman/shadow_shaman_shackles.lua:30-105",
+    "tooltipSource": "resource/addon_russian.txt:621"
+  },
+  {
+    "hero": "spirit_breaker",
+    "minute": 0,
+    "title": "Bull Rush",
+    "tooltip": "Двойной эффект",
+    "actual": "Удваивает бонус к скорости передвижения и его длительность после оглушения героя или крипа.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_spirit_breaker/modifier_spirit_breaker_awaken.lua:64-81",
+    "tooltipSource": "resource/addon_russian.txt:116"
+  },
+  {
+    "hero": "storm_spirit",
+    "minute": 0,
+    "title": "Galvanized",
+    "tooltip": "+10час/секундаВолшебное восстановление",
+    "actual": "Каждый заряд даёт 2 маны в секунду, пока он активен. При получении заряда дополнительно навсегда прибавляется 1 мана в секунду.",
+    "status": "current",
+    "basis": "code",
+    "source": "scripts/npc/heros_ability/npc_dota_hero_storm_spirit.txt:111-120",
+    "tooltipSource": "resource/addon_russian.txt:451"
+  },
+  {
+    "hero": "witch_doctor",
+    "minute": 10,
+    "title": "Voodoo Restoration",
+    "tooltip": "Двойной эффект",
+    "actual": "Лечение в четыре раза сильнее исходного. Способность по-прежнему не расходует ману.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_witch_doctor/modifier_witch_doctor_awaken.lua:53-70",
+    "tooltipSource": "resource/addon_russian.txt:258"
+  },
+  {
+    "section": "chest",
+    "title": "Стартовый сундук",
+    "tooltip": "Из сундука выпадает предмет стоимостью от 1 400 до 3 000 золота.",
+    "actual": "В сундук попадают доступные предметы стоимостью от 1 600 до 3 000 золота. Alchemist всегда получает Aghanim’s Scepter.",
+    "status": "current",
+    "basis": "code",
+    "source": "rule/item_cost.lua:240-256; items/item_present.lua:7-30"
+  },
+  {
+    "hero": "omniknight",
+    "minute": 0,
+    "title": "Repel",
+    "tooltip": "эффект удваивается，+700 к дальности применения",
+    "actual": "Дальность применения увеличивается на 600. Бонусы силы, восстановления здоровья и сопротивления магии, а также длительность удваиваются.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_omniknight/modifier_omniknight_awaken.lua:45-59",
+    "tooltipSource": "resource/addon_russian.txt:701"
+  },
+  {
+    "hero": "tinker",
+    "minute": 15,
+    "title": "Keen Conveyance",
+    "tooltip": "Без времени произнесения",
+    "actual": "Время поддержания телепортации сокращается до 0,1 сек.",
+    "status": "current",
+    "basis": "code",
+    "source": "hero/hero_tinker/modifier_tinker_awaken.lua:95-117",
+    "tooltipSource": "resource/addon_russian.txt:412"
   }
 ];

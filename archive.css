@@ -116,7 +116,6 @@
 .archive-buff-icon { width: clamp(32px, 8vw, 40px); height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--archive-line); border-radius: 4px; }
 .archive-buff-list h3 { font-size: .96rem; line-height: 1.35; margin: 0 0 .2rem; }
 .archive-buff-list p { margin: 0; color: var(--archive-muted); white-space: pre-line; overflow-wrap: anywhere; }
-.archive-effect-date { display: block; color: var(--archive-muted); font-size: .76rem; margin-top: .3rem; }
 .archive-talent-tree, .archive-talent-row ul { padding: 0; margin: 0; list-style: none; }
 .archive-talent-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .5rem; align-items: start; padding: .65rem 0; border-bottom: 1px solid var(--archive-line); }
 .archive-talent-level { display: grid; place-items: center; min-height: 2rem; border: 1px solid var(--archive-line); border-radius: 50%; background: var(--archive-panel); color: var(--archive-accent); font-weight: 700; font-size: .82rem; }

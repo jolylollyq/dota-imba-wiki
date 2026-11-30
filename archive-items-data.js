@@ -1,4 +1,4 @@
-// Current data from Workshop 3320645051 and historical pools from the 15 November 2026 extraction.
+// Data checked against the decrypted Workshop 3320645051 snapshot dated 29 November 2026.
 window.IMBA_ARCHIVE_ITEMS = {
   "neutral": {
     "equipmentRewards": [
@@ -6,14 +6,14 @@ window.IMBA_ARCHIVE_ITEMS = {
         "id": "item_aghanims_shard",
         "name": "Aghanim’s Shard",
         "level": 2,
-        "description": "В пуле II уровня на 15 ноября. Мог выпасть из сундука экипировки до старта матча и на 10:00."
+        "description": "Может появиться в сундуках экипировки до старта и на 10:00, а также в сундуке за Рошана, если в нём есть предметы II уровня."
       }
     ],
     "summary": "Нейтральные предметы можно выбрать из сундуков, которые выдаются до старта и во время матча.",
     "rules": [
       {
         "title": "Когда выдают сундуки",
-        "text": "Стартовый сундук появляется через 3,5 секунды после начала подготовки. Следующие выдаются на 10:00, 15:00 и 20:00."
+        "text": "Через 3,5 секунды подготовки стартовый сундук получают игроки с героем, кроме ботов. Следующие сундуки выдаются на 10:00, 15:00 и 20:00 игрокам, у которых был выбран герой при запуске таймеров."
       },
       {
         "title": "Сундук за Рошана",
@@ -25,7 +25,7 @@ window.IMBA_ARCHIVE_ITEMS = {
       },
       {
         "title": "Как выбрать предмет",
-        "text": "Сначала сундук показывает три предмета. Каждый реролл открывает ещё три. Можно забрать один из всех уже открытых предметов. Он сразу начнёт действовать в одном из шести слотов сундука."
+        "text": "Сначала сундук показывает три предмета. Каждый реролл открывает ещё три. Можно забрать один из всех уже открытых предметов. Он займёт один из шести слотов экипировки; если герой мёртв, эффект добавляется после ожидаемого возрождения."
       },
       {
         "title": "Цена рероллов",
@@ -37,7 +37,7 @@ window.IMBA_ARCHIVE_ITEMS = {
       },
       {
         "title": "Цена зачарования",
-        "text": "Первое усиление применяется автоматически. Первое ручное усиление стоит 9 M-монет, следующие по 19. Эффект может стать втрое сильнее."
+        "text": "Для предметов с зачарованием первый бросок выполняется автоматически при выборе. Цена ручного усиления зависит от режима и бесплатных попыток; предел множителя — ×3."
       },
       {
         "title": "Предел и округление зачарования",
@@ -50,6 +50,74 @@ window.IMBA_ARCHIVE_ITEMS = {
         "time": "До 0:00 · стартовый сундук",
         "poolSize": 27,
         "items": [
+          {
+            "name": "Null Talisman",
+            "id": "item_null_talisman"
+          },
+          {
+            "name": "Wraith Band",
+            "id": "item_wraith_band"
+          },
+          {
+            "name": "Bracer",
+            "id": "item_bracer"
+          },
+          {
+            "name": "Buckler",
+            "id": "item_buckler"
+          },
+          {
+            "name": "Ring of Basilius",
+            "id": "item_ring_of_basilius"
+          },
+          {
+            "name": "Headdress",
+            "id": "item_headdress"
+          },
+          {
+            "name": "Belt of Strength",
+            "id": "item_belt_of_strength"
+          },
+          {
+            "name": "Band of Elvenskin",
+            "id": "item_boots_of_elves"
+          },
+          {
+            "name": "Robe of the Magi",
+            "id": "item_robe"
+          },
+          {
+            "name": "Blight Stone",
+            "id": "item_blight_stone"
+          },
+          {
+            "name": "Gloves of Haste",
+            "id": "item_gloves"
+          },
+          {
+            "name": "Chainmail",
+            "id": "item_chainmail"
+          },
+          {
+            "name": "Energy Booster",
+            "id": "item_energy_booster"
+          },
+          {
+            "name": "Crown",
+            "id": "item_crown"
+          },
+          {
+            "name": "Ring of Health",
+            "id": "item_ring_of_health"
+          },
+          {
+            "name": "Void Stone",
+            "id": "item_void_stone"
+          },
+          {
+            "name": "Cloak",
+            "id": "item_cloak"
+          },
           {
             "name": "Occult Bracelet",
             "id": "item_occult_bracelet_im"
@@ -97,6 +165,82 @@ window.IMBA_ARCHIVE_ITEMS = {
         "time": "До 0:00 · стартовый сундук",
         "poolSize": 33,
         "items": [
+          {
+            "name": "Orb of Corrosion",
+            "id": "item_orb_of_corrosion"
+          },
+          {
+            "name": "Falcon Blade",
+            "id": "item_falcon_blade"
+          },
+          {
+            "name": "Helm of Iron Will",
+            "id": "item_helm_of_iron_will"
+          },
+          {
+            "name": "Broadsword",
+            "id": "item_broadsword"
+          },
+          {
+            "name": "Blitz Knuckles",
+            "id": "item_blitz_knuckles"
+          },
+          {
+            "name": "Javelin",
+            "id": "item_javelin"
+          },
+          {
+            "name": "Claymore",
+            "id": "item_claymore"
+          },
+          {
+            "name": "Mithril Hammer",
+            "id": "item_mithril_hammer"
+          },
+          {
+            "name": "Morbid Mask",
+            "id": "item_lifesteal"
+          },
+          {
+            "name": "Ogre Axe",
+            "id": "item_ogre_axe"
+          },
+          {
+            "name": "Blade of Alacrity",
+            "id": "item_blade_of_alacrity"
+          },
+          {
+            "name": "Staff of Wizardry",
+            "id": "item_staff_of_wizardry"
+          },
+          {
+            "name": "Diadem",
+            "id": "item_diadem"
+          },
+          {
+            "name": "Point Booster",
+            "id": "item_point_booster"
+          },
+          {
+            "name": "Vitality Booster",
+            "id": "item_vitality_booster"
+          },
+          {
+            "name": "Cornucopia",
+            "id": "item_cornucopia"
+          },
+          {
+            "name": "Oblivion Staff",
+            "id": "item_oblivion_staff"
+          },
+          {
+            "name": "Tranquil Boots",
+            "id": "item_tranquil_boots"
+          },
+          {
+            "name": "Drum of Endurance",
+            "id": "item_ancient_janggo"
+          },
           {
             "name": "Ring of Aquila",
             "id": "item_ring_of_aquila_im"
@@ -157,6 +301,118 @@ window.IMBA_ARCHIVE_ITEMS = {
         "poolSize": 41,
         "items": [
           {
+            "name": "Platemail",
+            "id": "item_platemail"
+          },
+          {
+            "name": "Talisman of Evasion",
+            "id": "item_talisman_of_evasion"
+          },
+          {
+            "name": "Tiara of Selemene",
+            "id": "item_tiara_of_selemene"
+          },
+          {
+            "name": "Ring of Tarrasque",
+            "id": "item_ring_of_tarrasque"
+          },
+          {
+            "name": "Hyperstone",
+            "id": "item_hyperstone"
+          },
+          {
+            "name": "Ultimate Orb",
+            "id": "item_ultimate_orb"
+          },
+          {
+            "name": "Demon Edge",
+            "id": "item_demon_edge"
+          },
+          {
+            "name": "Mystic Staff",
+            "id": "item_mystic_staff"
+          },
+          {
+            "name": "Reaver",
+            "id": "item_reaver"
+          },
+          {
+            "name": "Eaglesong",
+            "id": "item_eagle"
+          },
+          {
+            "name": "Witch Blade",
+            "id": "item_witch_blade"
+          },
+          {
+            "name": "Aether Lens",
+            "id": "item_aether_lens"
+          },
+          {
+            "name": "Crystalys",
+            "id": "item_lesser_crit"
+          },
+          {
+            "name": "Skull Basher",
+            "id": "item_basher"
+          },
+          {
+            "name": "Vladmir's Offering",
+            "id": "item_vladmir"
+          },
+          {
+            "name": "Vanguard",
+            "id": "item_vanguard"
+          },
+          {
+            "name": "Soul Booster",
+            "id": "item_soul_booster"
+          },
+          {
+            "name": "Dragon Lance",
+            "id": "item_dragon_lance"
+          },
+          {
+            "name": "Sange",
+            "id": "item_sange"
+          },
+          {
+            "name": "Yasha",
+            "id": "item_yasha"
+          },
+          {
+            "name": "Kaya",
+            "id": "item_kaya"
+          },
+          {
+            "name": "Echo Sabre",
+            "id": "item_echo_sabre"
+          },
+          {
+            "name": "Maelstrom",
+            "id": "item_maelstrom"
+          },
+          {
+            "name": "Diffusal Blade",
+            "id": "item_diffusal_blade"
+          },
+          {
+            "name": "Mage Slayer",
+            "id": "item_mage_slayer"
+          },
+          {
+            "name": "Phylactery",
+            "id": "item_phylactery"
+          },
+          {
+            "name": "Pipe of Insight",
+            "id": "item_pipe"
+          },
+          {
+            "name": "Boots of Bearing",
+            "id": "item_boots_of_bearing"
+          },
+          {
             "name": "Serrated Shiv",
             "id": "item_serrated_shiv_im"
           },
@@ -216,6 +472,58 @@ window.IMBA_ARCHIVE_ITEMS = {
         "poolSize": 24,
         "items": [
           {
+            "name": "Boots of Travel",
+            "id": "item_travel_boots"
+          },
+          {
+            "name": "Sacred Relic",
+            "id": "item_relic"
+          },
+          {
+            "name": "Moon Shard",
+            "id": "item_moon_shard"
+          },
+          {
+            "name": "Aghanim’s Scepter",
+            "id": "item_ultimate_scepter"
+          },
+          {
+            "name": "Desolator",
+            "id": "item_desolator"
+          },
+          {
+            "name": "Battle Fury",
+            "id": "item_bfury"
+          },
+          {
+            "name": "Radiance",
+            "id": "item_radiance"
+          },
+          {
+            "name": "Crimson Guard",
+            "id": "item_crimson_guard"
+          },
+          {
+            "name": "Linken’s Sphere",
+            "id": "item_sphere"
+          },
+          {
+            "name": "Eternal Shroud",
+            "id": "item_eternal_shroud"
+          },
+          {
+            "name": "Kaya and Sange",
+            "id": "item_kaya_and_sange"
+          },
+          {
+            "name": "Sange and Yasha",
+            "id": "item_sange_and_yasha"
+          },
+          {
+            "name": "Yasha and Kaya",
+            "id": "item_yasha_and_kaya"
+          },
+          {
             "name": "Timeless Relic",
             "id": "item_timeless_relic_im"
           },
@@ -267,6 +575,58 @@ window.IMBA_ARCHIVE_ITEMS = {
         "time": "С 15:00 · сундук второго Пробуждения",
         "poolSize": 30,
         "items": [
+          {
+            "name": "Octarine Core",
+            "id": "item_octarine_core"
+          },
+          {
+            "name": "Monkey King Bar",
+            "id": "item_monkey_king_bar"
+          },
+          {
+            "name": "Butterfly",
+            "id": "item_butterfly"
+          },
+          {
+            "name": "Daedalus",
+            "id": "item_greater_crit"
+          },
+          {
+            "name": "Angel’s Demise",
+            "id": "item_angels_demise"
+          },
+          {
+            "name": "Devastator",
+            "id": "item_devastator"
+          },
+          {
+            "name": "Shiva’s Guard",
+            "id": "item_shivas_guard"
+          },
+          {
+            "name": "Heart of Tarrasque",
+            "id": "item_heart"
+          },
+          {
+            "name": "Assault Cuirass",
+            "id": "item_assault"
+          },
+          {
+            "name": "Eye of Skadi",
+            "id": "item_skadi"
+          },
+          {
+            "name": "Mjollnir",
+            "id": "item_mjollnir"
+          },
+          {
+            "name": "Abyssal Blade",
+            "id": "item_abyssal_blade"
+          },
+          {
+            "name": "Satanic",
+            "id": "item_satanic"
+          },
           {
             "name": "Apex",
             "id": "item_apex_im"
@@ -339,26 +699,51 @@ window.IMBA_ARCHIVE_ITEMS = {
       }
     ],
     "notes": [
-      "Ниже перечислены 64 нейтральных предмета из пулов. Время указывает первый плановый сундук, в котором соответствующий уровень может появиться.",
+      "Пулы содержат обычные и нейтральные предметы. Время указывает первый плановый сундук, в котором соответствующий уровень может появиться.",
       "На 20:00 в старшем слоте сундука истинного зрения стоит Gem of True Sight вместо обычного пула уровня 5.",
       "Веса открытия относятся к позиции в сундуке. Конкретный предмет для позиции заранее выбирается равномерно из ещё не взятых предметов её уровня.",
-      "В доступной версии правил стандартный дроп нейтральных предметов с крипов отключён. В текущем пакете эти настройки содержатся в закрытом модуле barebones.lua."
+      "В правилах снимка стандартный дроп нейтральных предметов с крипов отключён."
     ],
     "eventPools": [
       {
         "id": "death",
         "title": "После смерти",
         "description": "Начиная с 15:00 первая смерть без реинкарнации даёт герою один сундук с предметами III–V уровней.",
-        "levels": [3, 4, 5]
+        "levels": [
+          3,
+          4,
+          5
+        ]
       },
       {
         "id": "roshan",
         "title": "За Рошана",
         "description": "За первого Рошана сундук получают игроки обеих команд с выбранным героем. После следующих убийств падает одна коробка. Уровень награды определяется в момент подбора.",
         "stages": [
-          { "title": "До 10:00", "levels": [1, 2, 3] },
-          { "title": "10:00–14:59", "levels": [2, 3, 4] },
-          { "title": "С 15:00", "levels": [3, 4, 5] }
+          {
+            "title": "До 10:00",
+            "levels": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "title": "10:00–14:59",
+            "levels": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "title": "С 15:00",
+            "levels": [
+              3,
+              4,
+              5
+            ]
+          }
         ]
       }
     ],
@@ -396,24 +781,25 @@ window.IMBA_ARCHIVE_ITEMS = {
           3,
           4
         ],
-        "description": "В сундуке истинного зрения есть предметы 3–4-го уровней. Вместо предмета 5-го уровня может открыться Gem of True Sight."
+        "description": "В сундуке истинного зрения выпадают предметы 3–4-го уровней. В позиции 5-го уровня всегда находится Gem of True Sight.",
+        "fixedItems": [{ "id": "item_gem", "name": "Gem of True Sight" }]
       }
     ],
-    "versionNote": "Списки предметов, расписание и цены приведены по предыдущей версии игры.",
+    "versionNote": "Пулы и расписание подтверждены статически по снимку от 29 ноября 2026 года; проверка в игре не проводилась.",
     "current": {
-      "summary": "Сундуки дают нейтральные предметы для отдельных слотов экипировки.",
+      "summary": "Сундуки дают обычные и нейтральные предметы для шести отдельных слотов экипировки.",
       "rules": [
         {
           "title": "Как выбрать",
-          "text": "Первое открытие бесплатно. Выберите один из трёх предметов."
+          "text": "Первое открытие бесплатно и показывает три предмета. Можно выбрать один из всех уже открытых вариантов; всего доступно до трёх рероллов."
         },
         {
           "title": "Рероллы",
-          "text": "Реролл показывает ещё три предмета. Цена в M-монетах указана на кнопке."
+          "text": "Каждый реролл открывает ещё три предмета. Базовые цены трёх рероллов — 1, 9 и 19 M-монет; фактическая цена зависит от режима и бесплатных попыток."
         },
         {
           "title": "Зачарование",
-          "text": "Первое ручное усиление стоит 9 M-монет, следующие по 19. Предел усиления — ×3."
+          "text": "Для предметов с зачарованием первый бросок выполняется автоматически. Ручное усиление зависит от режима и бесплатных попыток; предел множителя — ×3."
         }
       ],
       "items": [
@@ -1208,8 +1594,8 @@ window.IMBA_ARCHIVE_ITEMS = {
       "Подсказка пишет 1 400–3 000 золота. Код item_cost.lua фильтрует по диапазону 1 600–3 000.",
       "Пул сверён с Dota 2, версия клиента 6998, Steam build 27026155. Цены базовых предметов зависят от сборки, поэтому в другой версии состав подарка может измениться.",
       "В локальном клиенте отсутствуют определения item_aetherial_halo. Код пропускает такие позиции, если движок не создаёт предмет.",
-      "В актуальном пакете логика открытия находится в закрытом модуле item_present.lua. Подсказка подтверждает случайный предмет, а равномерный выбор описан в предыдущем доступном файле.",
-      "В предыдущей реализации item_cost.lua проверяет 177 позиций магазина. При выпадении предмета стоимостью от 2 600 золота для героя, отличного от Alchemist, item_present.lua отправляет сообщение в чат."
+      "В расшифрованном снимке от 29 ноября item_present.lua выбирает случайную позицию из сформированного списка равномерно; Alchemist получает Aghanim’s Scepter.",
+      "В item_cost.lua проверяются позиции магазина. При выпадении предмета стоимостью от 2 600 золота для героя, отличного от Alchemist, item_present.lua отправляет сообщение в чат."
     ],
     "exception": {
       "name": "Aghanim’s Scepter",
@@ -1221,9 +1607,9 @@ window.IMBA_ARCHIVE_ITEMS = {
       "client": 6998,
       "steam": 27026155
     },
-    "versionNote": "Список предметов основан на правилах прошлой версии игры.",
+    "versionNote": "Правило формирования списка подтверждено по снимку от 29 ноября; состав и цены зависят от версии клиента.",
     "current": {
-      "summary": "Из коробки выпадает один случайный предмет. Подсказка указывает цену от 1 400 до 3 000 золота.",
+      "summary": "Из коробки выпадает один случайный предмет стоимостью от 1 600 до 3 000 золота. У всех предметов в списке одинаковый шанс.",
       "rules": [
         {
           "title": "Alchemist",
